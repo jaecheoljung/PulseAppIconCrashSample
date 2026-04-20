@@ -1,0 +1,47 @@
+name: PulseAppIconCrashSample
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "26.0"
+  schemePathPrefix: ""
+  generateEmptyDirectories: true
+schemes:
+  PulseAppIconCrashSample:
+    build:
+      targets:
+        PulseAppIconCrashSample: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+targets:
+  PulseAppIconCrashSample:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "AppIcon.icon/**"
+          - "Info.plist"
+      - path: App/AppIcon.icon
+        type: folder.iconcomposer.icon
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PulseAppIconCrashSample
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+      configs:
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon.Debug
+        Release:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
